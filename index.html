@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio en réseaux informatiques et cybersécurité. Projets, laboratoires et compétences techniques.">
+  <title>CyberLab — Réseaux & Cybersécurité</title>
+  <style>
+    :root {
+      --sky: #55b9f3;
+      --sky-dark: #168bd0;
+      --sky-pale: #eaf7ff;
+      --navy: #12324a;
+      --text: #29465b;
+      --muted: #668094;
+      --white: #fff;
+      --line: #dcecf6;
+      --shadow: 0 18px 50px rgba(24, 105, 153, .11);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(220,236,246,.9);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; color: var(--navy); letter-spacing: -.5px; }
+    .brand-mark {
+      width: 39px; height: 39px; border-radius: 13px; display: grid; place-items: center;
+      color: white; background: linear-gradient(135deg, var(--sky), var(--sky-dark));
+      box-shadow: 0 8px 20px rgba(22,139,208,.25);
+    }
+    .nav-links { display: flex; gap: 25px; align-items: center; font-size: .93rem; color: var(--muted); font-weight: 650; }
+    .nav-links a:hover { color: var(--sky-dark); }
+    .menu-button { display: none; border: 0; background: var(--sky-pale); color: var(--navy); border-radius: 10px; padding: 9px 12px; font-size: 1.2rem; }
+    .hero {
+      overflow: hidden; position: relative;
+      background: radial-gradient(circle at 85% 15%, #d8f1ff 0, transparent 29%),
+                  linear-gradient(135deg, #f5fbff 0%, #eaf7ff 58%, #fff 100%);
+      padding: 92px 0 86px;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 390px; height: 390px; border: 1px solid rgba(85,185,243,.22);
+      border-radius: 50%; right: -130px; bottom: -230px; box-shadow: 0 0 0 35px rgba(85,185,243,.05), 0 0 0 75px rgba(85,185,243,.04);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; align-items: center; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--sky-dark); background: #fff; border: 1px solid #d5efff; border-radius: 999px; padding: 7px 13px; font-weight: 750; font-size: .82rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #25b981; box-shadow: 0 0 0 4px #dff8ee; }
+    h1 { color: var(--navy); font-size: clamp(2.55rem, 5vw, 4.5rem); line-height: 1.06; letter-spacing: -2.8px; margin: 22px 0 20px; }
+    h1 span { color: var(--sky-dark); }
+    .hero p { max-width: 620px; color: var(--muted); font-size: 1.12rem; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border-radius: 12px; padding: 12px 18px; font-weight: 750; transition: .2s; }
+    .btn-primary { color: white; background: var(--sky-dark); box-shadow: 0 9px 22px rgba(22,139,208,.22); }
+    .btn-primary:hover { transform: translateY(-2px); background: #0878bc; }
+    .btn-secondary { color: var(--navy); background: white; border: 1px solid var(--line); }
+    .btn-secondary:hover { border-color: var(--sky); transform: translateY(-2px); }
+    .terminal-card {
+      background: #102d43; border: 1px solid #244c67; color: #d8f1ff; border-radius: 20px;
+      padding: 21px; box-shadow: 0 25px 60px rgba(18,50,74,.2); transform: rotate(1.5deg);
+    }
+    .terminal-top { display: flex; gap: 7px; padding-bottom: 18px; border-bottom: 1px solid #29495e; margin-bottom: 18px; }
+    .terminal-top i { width: 9px; height: 9px; border-radius: 50%; background: #ff7777; }
+    .terminal-top i:nth-child(2) { background: #ffd166; } .terminal-top i:nth-child(3) { background: #55d6a3; }
+    .terminal-label { margin-left: auto; color: #7da4bd; font:  .75rem ui-monospace, monospace; }
+    .code { font: .88rem/2 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .code .green { color: #72e0b1; } .code .blue { color: #79caff; } .code .dim { color: #7da4bd; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 35px; }
+    .kicker { text-transform: uppercase; letter-spacing: 1.7px; color: var(--sky-dark); font-size: .76rem; font-weight: 850; }
+    h2 { margin: 8px 0 12px; color: var(--navy); font-size: clamp(2rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -1.2px; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; background: white; box-shadow: var(--shadow); }
+    .panel h3 { margin: 0 0 10px; color: var(--navy); font-size: 1.13rem; }
+    .panel p { margin: 0; color: var(--muted); }
+    .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 20px; }
+    .stat { background: var(--sky-pale); padding: 15px; border-radius: 15px; }
+    .stat strong { display: block; color: var(--sky-dark); font-size: 1.35rem; }
+    .stat span { color: var(--muted); font-size: .78rem; }
+    .skills { background: #f6fbff; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card, .project-card {
+      background: white; border: 1px solid var(--line); border-radius: 18px; padding: 23px; transition: .2s;
+    }
+    .skill-card:hover, .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: var(--sky-pale); color: var(--sky-dark); font-size: 1.25rem; margin-bottom: 16px; }
+    .skill-card h3, .project-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.08rem; }
+    .skill-card p, .project-card p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tag { color: #247eae; background: #edf8ff; border: 1px solid #d9effc; padding: 4px 9px; border-radius: 999px; font-size: .74rem; font-weight: 700; }
+    .project-card { display: flex; flex-direction: column; min-height: 245px; }
+    .project-card .project-link { margin-top: auto; padding-top: 18px; color: var(--sky-dark); font-weight: 800; font-size: .9rem; }
+    .notice { margin-top: 22px; padding: 16px 18px; background: #fff9e9; border: 1px solid #f5e7bc; border-radius: 14px; color: #79602b; font-size: .9rem; }
+    .contact { background: linear-gradient(135deg, #eaf7ff, #f8fcff); }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; background: white; border: 1px solid var(--line); padding: 32px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .contact-box p { margin: 0; color: var(--muted); }
+    footer { padding: 25px 0; color: var(--muted); font-size: .87rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .terminal-card { max-width: 540px; transform: none; }
+      .cards { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 620px) {
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .menu-button { display: inline-block; }
+      .about-grid, .cards { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .contact-box { align-items: flex-start; flex-direction: column; padding: 25px; }
+      section { padding: 65px 0; }
+      .hero { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#accueil"><span class="brand-mark">⌘</span><span>CYBERLAB</span></a>
+      <button class="menu-button" id="menuButton" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#laboratoire">Laboratoire</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Portfolio · Réseaux & cybersécurité</span>
+          <h1>Comprendre les réseaux.<br><span>Sécuriser le numérique.</span></h1>
+          <p>Bienvenue sur mon espace professionnel. J'y présente mes apprentissages, mes laboratoires techniques et mes projets en administration réseau et cybersécurité.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projets">Découvrir mes projets <span>→</span></a>
+            <a class="btn btn-secondary" href="#contact">Me contacter</a>
+          
+    </section>
+
+    <section id="apropos">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Présentation</span><h2>À propos de moi</h2><p>Un espace pour présenter mon parcours, ma méthode de travail et mon intérêt pour les infrastructures informatiques.</p></div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>Mon parcours</h3>
+            <p>Étudiant en techniques de l'informatique, profil gestion de réseaux et sécurité. Je développe mes compétences à travers des exercices pratiques, des environnements virtuels et des projets documentés.</p>
+          </article>
+          <article class="panel">
+            <h3>Ma démarche</h3>
+            <p>Apprendre en construisant : configurer, tester, observer, documenter et corriger. En cybersécurité, chaque test doit être réalisé dans un environnement autorisé et maîtrisé.</p>
+            <div class="stat-row">
+              <div class="stat"><strong>Réseaux</strong><span>Conception & dépannage</span></div>
+              <div class="stat"><strong>Sécurité</strong><span>Audit & prévention</span></div>
+              <div class="stat"><strong>Lab</strong><span>Pratique virtuelle</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="competences">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Savoir-faire</span><h2>Compétences techniques</h2><p>Les technologies et notions que j'étudie et que je mets en pratique dans mes laboratoires.</p></div>
+        <div class="cards">
+          <article class="skill-card"><div class="icon">⌘</div><h3>Réseaux informatiques</h3><p></p><div class="tags"><span class="tag">TCP/IP</span><span class="tag"></span><span class="tag"></span><span class="tag">DNS / DHCP</span></div></article>
+          <article class="skill-card"><div class="icon">▣</div><h3>Systèmes</h3><p></p><div class="tags"><span class="tag"></span><span class="tag"></span><span class="tag"></span><span class="tag"></span></div></article>
+          <article class="skill-card"><div class="icon">♧</div><h3>Cybersécurité</h3><p></p><div class="tags"><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">OWASP</span><span class="tag">Hardening</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Réalisations</span><h2>Projets & laboratoires</h2><p>Remplace ces exemples par tes vrais travaux, avec des captures, des configurations expurgées et des explications.</p></div>
+        <div class="cards">
+          <article class="project-card"><div class="icon">⇄</div><h3>Laboratoire reseau</h3><p></p><div class="tags"><span class="tag"></span><span class="tag"></span><span class="tag"></span></div><a class="project-link" href="#contact">Voir la documentation →</a></article>
+          <article class="project-card"><div class="icon">▤</div><h3>Windows & Active Directory</h3><p></p><div class="tags"><span class="tag">Windows Server</span><span class="tag">AD DS</span><span class="tag">GPO</span></div><a class="project-link" href="#contact">Voir la documentation →</a></article>
+          <article class="project-card"><div class="icon">⌕</div><h3>Audit réseau en laboratoire</h3><p></p><div class="tags"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Wireshark</span></div><a class="project-link" href="#contact">Voir la documentation →</a></article>
+        </div>
+        <div class="notice"><strong>À personnaliser :</strong> les projets affichés sont des exemples de présentation. Ne les présente pas comme des réalisations terminées tant que tu ne les as pas réellement effectués.</div>
+      </div>
+    </section>
+
+    <section class="skills" id="laboratoire">
+      <div class="container">
+        <div class="section-head"><span class="kicker">Environnement de pratique</span><h2>Mon laboratoire virtuel</h2><p>Un environnement isolé pour apprendre à configurer, tester et sécuriser des systèmes sans toucher à des réseaux tiers.</p></div>
+        <div class="about-grid">
+          <article class="panel"><h3>Machines et plateformes</h3><p>Kali Linux, Windows 11, Windows Server et distributions Linux peuvent être déployés dans des machines virtuelles pour des exercices contrôlés.</p><div class="tags"><span class="tag">VMware Workstation</span><span class="tag">Kali Linux</span><span class="tag">Windows</span></div></article>
+          <article class="panel"><h3>Méthode de travail</h3><p>Définir le périmètre, créer un snapshot, effectuer les tests autorisés, conserver les preuves utiles, corriger puis vérifier à nouveau.</p><div class="tags"><span class="tag">Périmètre</span><span class="tag">Tests</span><span class="tag">Remédiation</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div><span class="kicker">Échange professionnel</span><h2>Parlons informatique.</h2><p>Pour un stage, une collaboration ou une discussion autour des réseaux et de la cybersécurité.</p></div>
+          <a class="btn btn-primary" href="mailto:ton.adresse@email.com">Envoyer un courriel ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><span>© <span id="year"></span> CyberLab. Tous droits réservés.</span><span>Conçu avec HTML, CSS & JavaScript.</span></div>
+  </footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
